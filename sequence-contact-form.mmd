@@ -1,0 +1,28 @@
+%% Sequence diagram - contact form (FR-09, AC-06, AC-07, NFR-05)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant F as Contact form
+    participant C as contact.js
+    participant P as Formspree API
+    participant E as Elza's email
+
+    V->>F: fill name, email, message, press Send
+    F->>C: submit event (default prevented)
+    C->>C: trim and validate (name 2–80, email format, message 10–2000, honeypot empty)
+    alt input invalid
+        C->>F: aria-invalid + error text next to each field (current language), focus first error
+    else honeypot filled (bot)
+        C->>F: show neutral success, send nothing
+    else input valid
+        C->>F: disable button, "Sending…"
+        C->>P: POST JSON over HTTPS (Accept: application/json), 10 s timeout
+        alt 200 OK
+            P-->>C: ok
+            P->>E: forward message
+            C->>F: success message (role=status), reset form
+        else error / timeout / offline
+            P-->>C: error
+            C->>F: error message with Telegram / LinkedIn alternative (role=alert), keep input
+        end
+    end

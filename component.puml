@@ -1,0 +1,57 @@
+@startuml component
+' Component diagram - static multi-page site with JSON content (TSIS #01)
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+node "Visitor's browser" {
+  package "Pages (HTML)" as Pages {
+    [index.html] as P1
+    [education.html / subjects.html /\ninterests.html / projects.html /\nplans.html / contact.html] as P2
+    [404.html] as P3
+  }
+  package "Styles (CSS)" {
+    [tokens.css\n(palette, fonts, spacing)] as Tokens
+    [main.css\n(layout, components, motion)] as Main
+  }
+  package "Scripts (ES modules)" {
+    [main.js\n(entry point)] as Entry
+    [i18n.js\n(resolve, load, apply,\npersist language)] as I18n
+    [render.js\n(lists and cards\nfrom JSON)] as Render
+    [nav.js\n(menu, current page,\n?lang links)] as Nav
+    [contact.js\n(validation, submit)] as Contact
+  }
+  database "localStorage\n(key: lang)" as LS
+}
+
+node "InfinityFree (Apache, HTTPS)" {
+  folder "htdocs" {
+    [content/kk.json\ncontent/ru.json\ncontent/en.json] as Dict
+    [content/site.json\n(URLs, tech, limits)] as SiteCfg
+    [assets/img, assets/fonts] as Assets
+    [.htaccess\n(HTTPS redirect, 404,\nsecurity headers)] as Htaccess
+  }
+}
+
+cloud "External services" {
+  [Formspree API] as FS
+  [LinkedIn / Telegram / GitHub\n(links only)] as Ext
+}
+
+P1 --> Entry
+P2 --> Entry
+P3 --> Entry
+P1 ..> Main
+Main ..> Tokens
+Entry --> I18n
+Entry --> Nav
+Entry --> Render
+Entry --> Contact
+I18n --> Dict : fetch (same origin)
+Render --> SiteCfg : fetch
+I18n --> LS : read / write
+Nav ..> I18n : current language
+Render ..> I18n : texts
+Contact ..> I18n : messages
+Contact --> FS : POST (HTTPS, JSON)
+Render ..> Ext : <a target=_blank>
+@enduml

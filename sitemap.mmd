@@ -1,0 +1,16 @@
+%% Sitemap - every main page links to every other main page through the header menu
+flowchart TB
+    H["Home<br/>index.html"]
+    H --> E["Education<br/>education.html"]
+    H --> S["Subjects<br/>subjects.html"]
+    H --> I["Interests<br/>interests.html<br/>hobbies · extracurricular · achievements"]
+    H --> P["Projects<br/>projects.html"]
+    H --> PL["Plans<br/>plans.html"]
+    H --> C["Contact<br/>contact.html<br/>links · form · privacy (#privacy)"]
+    NF["404<br/>404.html"] -.-> H
+    P -.->|new tab| X["Public repos and demos"]
+    C -.->|new tab| L["LinkedIn / Telegram"]
+    classDef page fill:#FFDBDA,stroke:#604D53,color:#604D53;
+    classDef ext fill:#D5C5C8,stroke:#604D53,color:#604D53,stroke-dasharray: 4 3;
+    class H,E,S,I,P,PL,C,NF page;
+    class X,L ext;

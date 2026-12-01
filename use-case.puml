@@ -1,0 +1,37 @@
+@startuml use-case
+' Use-case diagram - Elza Yanke personal website (TSIS #01)
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+
+actor "Visitor\n(teacher, recruiter,\nclassmate)" as Visitor
+actor "Elza\n(site owner)" as Owner
+actor "Formspree\n(form service)" as Formspree <<external>>
+
+rectangle "elza-yanke.free.nf" {
+  usecase "UC-01 Read a page\n(Home, Education, Subjects,\nInterests, Projects, Plans)" as UC1
+  usecase "UC-02 Switch language\n(kk / ru / en)" as UC2
+  usecase "UC-03 Navigate between pages" as UC3
+  usecase "UC-04 Open a project link" as UC4
+  usecase "UC-05 Send a contact message" as UC5
+  usecase "UC-06 Validate form input" as UC6
+  usecase "UC-07 Read the privacy statement" as UC7
+  usecase "UC-08 Contact via LinkedIn / Telegram" as UC8
+  usecase "UC-09 Update texts in JSON\nand deploy a release" as UC9
+  usecase "UC-10 Receive and answer messages" as UC10
+}
+
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC7
+Visitor --> UC8
+UC5 ..> UC6 : <<include>>
+UC5 --> Formspree
+Owner --> UC9
+Owner --> UC10
+Formspree --> UC10
+@enduml

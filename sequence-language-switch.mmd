@@ -1,0 +1,30 @@
+%% Sequence diagram - language switching (FR-02, FR-03, AC-01, AC-02, AC-15)
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Language button (ҚАЗ)
+    participant I as i18n.js
+    participant S as localStorage
+    participant H as Web server (content/*.json)
+    participant D as Page (DOM)
+    participant N as nav.js / render.js
+
+    Note over I: On page load: language = ?lang → localStorage → browser language (kk/ru) → en
+    V->>B: click "ҚАЗ"
+    B->>I: setLanguage("kk")
+    I->>S: setItem("lang", "kk") (inside try/catch)
+    I->>I: history.replaceState(?lang=kk)
+    alt dictionary already in memory
+        I->>I: use cached kk dictionary
+    else first use
+        I->>H: GET content/kk.json
+        H-->>I: 200 JSON (UTF-8)
+    end
+    I->>D: <html lang="kk">, <title>, meta description
+    I->>D: textContent of every [data-i18n] element
+    I->>N: languageChanged("kk")
+    N->>D: re-render lists, set ?lang=kk on internal links, aria-pressed on buttons
+    D-->>V: same page, now in Kazakh
+    opt GET content/kk.json fails
+        I->>D: show message "Texts could not be loaded" + Try again button
+    end
