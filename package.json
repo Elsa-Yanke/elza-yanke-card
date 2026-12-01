@@ -1,0 +1,14 @@
+{
+  "name": "elza-yanke-website",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Personal website of Elza Yanke in Kazakh, Russian and English (TSIS #01, Software Engineering, KBTU)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite site --host",
+    "check:i18n": "node tools/check-i18n.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
