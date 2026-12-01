@@ -1,0 +1,145 @@
+{
+  "lang": "en",
+  "meta": {
+    "home": { "title": "Elza Yanke — Home", "description": "Personal website of Elza Yanke, a third-year KBTU student in Computer Technology and Software." },
+    "education": { "title": "Elza Yanke — Education", "description": "Where Elza studies: KBTU, School of Information Technology and Engineering, and her previous school." },
+    "subjects": { "title": "Elza Yanke — Subjects", "description": "Completed university subjects and what Elza learned in each of them." },
+    "interests": { "title": "Elza Yanke — Interests", "description": "Elza's hobbies, extracurricular activities and achievements." },
+    "projects": { "title": "Elza Yanke — Projects", "description": "Projects that show Elza's skills, with links to source code and demos." },
+    "plans": { "title": "Elza Yanke — Plans", "description": "Elza's future study and career plans." },
+    "contact": { "title": "Elza Yanke — Contact", "description": "How to contact Elza Yanke and how this website handles your data." },
+    "notFound": { "title": "Elza Yanke — Page not found", "description": "This page does not exist." }
+  },
+  "ui": {
+    "siteName": "Elza Yanke",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "menuClose": "Close menu",
+    "langLabel": "Choose language",
+    "navLabel": "Main navigation",
+    "footerPrivacy": "Privacy",
+    "footerNote": "Made with care by Elza Yanke, 2026",
+    "newTab": "(opens in a new tab)",
+    "linkSource": "Source code",
+    "linkDemo": "Live demo"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "subjects": "Subjects",
+    "interests": "Interests",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "home": {
+    "greeting": "Hi, I'm Elza",
+    "intro": [
+      "I am a third-year student at KBTU, studying Computer Technology and Software.",
+      "I like to understand how things work, from an electrical circuit to a web application, and to build things calmly and carefully, stitch by stitch."
+    ],
+    "photoAlt": "Elza Yanke in a white crocheted cardigan, holding a basket of white flowers",
+    "sectionsHeading": "What you will find here",
+    "cards": {
+      "education": "My education",
+      "subjects": "What I have learned",
+      "projects": "My projects",
+      "contact": "Say hello"
+    }
+  },
+  "education": {
+    "heading": "Education",
+    "intro": "Where I study now and where I studied before.",
+    "university": {
+      "label": "University",
+      "name": "Kazakh-British Technical University (KBTU), Almaty",
+      "school": "School of Information Technology and Engineering (SITE)",
+      "program": "Program: Computer Technology and Software",
+      "year": "Year of study: 3rd year"
+    },
+    "previous": {
+      "label": "Before university",
+      "name": "Gymnasium in Astana",
+      "text": "I finished school at a gymnasium in Astana."
+    }
+  },
+  "subjects": {
+    "heading": "Completed subjects",
+    "intro": "A few subjects I have finished and what I took from each of them.",
+    "items": [
+      { "id": "devops", "title": "DevOps and automation", "text": "I learned to package services in Docker, set up GitLab CI/CD pipelines that build and deploy code automatically, keep secrets in HashiCorp Vault instead of the code, and manage system services in Linux." },
+      { "id": "os-networks", "title": "Operating systems and computer networks", "text": "Now I understand how an operating system manages processes, threads and memory, and I can follow how data travels through a network: routing and how the basic protocols work." },
+      { "id": "circuits", "title": "Circuit design and basics of electrical engineering", "text": "I calculated electrical circuits, modelled them in Multisim and measured real signals on NI ELVIS lab stations." },
+      { "id": "diff-eq", "title": "Differential equations", "text": "I solved equations by hand, including with the Laplace transform, and modelled changing processes numerically with the Euler and Runge–Kutta methods." },
+      { "id": "full-stack", "title": "Web development (Full-Stack)", "text": "I built client–server applications from scratch: an interface in Angular and TypeScript, a backend in Django REST Framework and a PostgreSQL database." }
+    ]
+  },
+  "interests": {
+    "heading": "Interests",
+    "hobbiesHeading": "Hobbies",
+    "hobbies": [
+      { "id": "knitting", "title": "Knitting", "text": "I knit in my free time. I like watching a pattern grow row by row." },
+      { "id": "programming", "title": "Programming", "text": "I also write code outside of classes, to try out new ideas." },
+      { "id": "reading", "title": "Reading", "text": "I read a lot and enjoy talking about books." }
+    ],
+    "extraHeading": "Extracurricular activities",
+    "extracurricular": [
+      { "id": "book-club", "title": "Book club", "text": "I take part in a book club, where we read books and discuss them together." }
+    ],
+    "achievementsHeading": "Achievements",
+    "achievements": []
+  },
+  "projects": {
+    "heading": "Projects",
+    "intro": "Things I have built. The links lead only to public pages.",
+    "items": [
+      { "id": "smart-campus", "title": "Smart Campus Room Availability Checker", "text": "A small web app that checks whether a fictional campus room is free at a chosen time. I built it step by step in the Software Engineering course with Bolt.new and covered the booking rules with automated tests." },
+      { "id": "this-site", "title": "This website", "text": "My personal website in Kazakh, Russian and English. I planned it, generated the first version with Bolt.new, and then checked, tested and corrected it myself." }
+    ]
+  },
+  "plans": {
+    "heading": "Future plans",
+    "items": [
+      { "id": "now", "title": "Now", "text": "Right now I am most interested in industrial automation, where programming meets real production. I would like to automate technological processes and work with controllers and equipment, where my knowledge of circuits and electrical engineering is directly useful. It is the meeting point of my program and the Automation and Control field." },
+      { "id": "later", "title": "Later", "text": "In the longer term, I would like to work in fintech." }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "intro": "The easiest way to reach me is LinkedIn or Telegram. You can also write to me with the form below.",
+    "channelsHeading": "Find me online",
+    "linkedin": "LinkedIn",
+    "telegram": "Telegram",
+    "form": {
+      "heading": "Write a message",
+      "name": "Your name",
+      "email": "Your email (so I can reply)",
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errors": {
+        "summary": "Please correct the highlighted fields.",
+        "nameRequired": "Please enter your name.",
+        "nameLength": "The name must be 2 to 80 characters long.",
+        "emailInvalid": "Please enter a valid email address, for example name@example.com.",
+        "messageLength": "The message must be 10 to 2000 characters long."
+      },
+      "success": "Thank you! Your message has been sent. I will reply to the email you entered.",
+      "failure": "Sorry, the message could not be sent. Please try again later or write to me on Telegram or LinkedIn."
+    },
+    "privacy": {
+      "heading": "Privacy",
+      "paragraphs": [
+        "This website does not use cookies, analytics or trackers.",
+        "Your browser remembers only the language you chose (in local storage). You can clear it at any time in your browser settings.",
+        "If you send the contact form, your name, email and message go to Formspree, a form service, which forwards them to my email. I use them only to answer you and do not share them with anyone.",
+        "I do not publish my phone number, home address, grades or documents on this website."
+      ]
+    }
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "text": "This page does not exist or has been moved.",
+    "link": "Go to the home page"
+  }
+}
