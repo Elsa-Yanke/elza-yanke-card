@@ -1,10 +1,10 @@
 # 02 · Content, privacy and ethical review
 
-Version 1.0 · 2026-11-30 · Owner: Elza Yanke
+Version 1.2 · 2026-12-03 (v1.0: 2026-11-30, v1.1: 2026-12-01) · Owner: Elza Yanke
 
 ## 1. Content inventory
 
-All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, same keys). Language-neutral data (URLs, technology names, photo path, form limits) is in `site/content/site.json`. `tools/check-i18n.mjs` checks that the three files have the same keys (result on 2026-11-30: **OK, 128 text keys each**).
+All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, same keys). Language-neutral data (URLs, technology names, photo path, form limits) is in `site/content/site.json`. `tools/check-i18n.mjs` checks that the three files have the same keys (result on 2026-12-03: **OK, 143 text keys each**).
 
 | ID | Item | Page | EN | RU | KK | Source | Owner |
 |---|---|---|---|---|---|---|---|
@@ -14,11 +14,13 @@ All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, s
 | C-04 | Previous school ("a gymnasium in Astana", no school number) | Education | ✔ | ✔ | ✔ (review) | Questionnaire | Elza Yanke |
 | C-05 | 5 completed subjects with descriptions | Subjects | ✔ | ✔ | ✔ (review) | Elza's own descriptions, simplified by AI (Claude), checked by Elza | Elza Yanke |
 | C-06 | Hobbies: knitting, programming, reading | Interests | ✔ | ✔ | ✔ (review) | Questionnaire | Elza Yanke |
-| C-07 | Extracurricular: book club | Interests | ✔ | ✔ | ✔ (review) | Questionnaire | Elza Yanke |
-| C-08 | Achievements | Interests | — | — | — | Not provided yet; group hidden while empty (FR-06) | Elza Yanke |
+| C-07 | Extracurricular: book club; volunteering at the Internet Measurement Days conference | Interests | ✔ | ✔ | ✔ (review) | Questionnaire; SITE certificate | Elza Yanke |
+| C-08 | Achievements: (1) certificate of participation from KBTU SITE for organising the Internet Measurement Days conference; (2) certificate of participation in the session «Tolyq Adam: Leading with Purpose» (NURCE, Nazarbayev University, and the Association of Business Trainers) | Interests | ✔ | ✔ | ✔ (review) | Certificates shown by Elza on 2026-12-01; only a text description is published, not the images | Elza Yanke (issuers: KBTU SITE; NURCE) |
 | C-09 | Project: Smart Campus Room Availability Checker + links | Projects | ✔ | ✔ | ✔ (review) | Elza's coursework (GitHub `Elsa-Yanke/smart-campus-13`, Bolt demo) | Elza Yanke |
+| C-09a | Project: GameLib — Digital Game Vault (team of three, Web Development course) + link | Projects | ✔ | ✔ | ✔ (review) | Public repo `Elsa-Yanke/web-dev-project-2026`; README and commit history checked on 2026-12-01 to describe only Elza's own part | Team project (Elza and two teammates) |
+| C-09b | Pet project: "DevOps home lab" (one card: GitLab Runner, PostgreSQL under systemd, blue-green API deployment, Flyway migrations, PostgreSQL sharding with backups) + link | Projects | ✔ | ✔ | ✔ (review) | Public GitLab project `devops_fall_2026/devops_fall_2026`; READMEs and commits (all by Elza) checked on 2026-12-01. On 2026-12-03 Elza asked to show it as one small pet project instead of five cards | Elza Yanke |
 | C-10 | Project: this website + link | Projects | ✔ | ✔ | ✔ (review) | This project | Elza Yanke |
-| C-11 | Future plans | Plans | ✔ | ✔ | ✔ (review) | Elza's text, simplified by AI, checked by Elza | Elza Yanke |
+| C-11 | Future plans ("Now": industrial automation; "Next": master's degree in her field, possibly in Europe — rewritten on 2026-12-03 at Elza's request) | Plans | ✔ | ✔ | ✔ (review) | Elza's text, simplified by AI, checked by Elza | Elza Yanke |
 | C-12 | LinkedIn and Telegram links | Contact | ✔ | ✔ | ✔ | Elza's public profiles | Elza Yanke |
 | C-13 | Contact form labels, validation, success/error messages | Contact | ✔ | ✔ | ✔ (review) | Written for this project | Elza Yanke |
 | C-14 | Privacy statement | Contact | ✔ | ✔ | ✔ (review) | Written for this project | Elza Yanke |
@@ -40,7 +42,10 @@ All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, s
 | Previous school | Public (general) | Only "a gymnasium in Astana"; the school number is omitted |
 | Completed subjects (names and what was learned) | Public | Required content; **grades omitted** |
 | Hobbies, book club | Public | Required content; book-club members are not named or shown |
-| Projects and their public links | Public | Only repositories and demos that are already public and contain fictional data only |
+| Projects and their public links | Public | Only repositories and demos that are already public; only Elza's own part of the team project is described |
+| Names of teammates (GameLib) | Omitted | Other people; not needed. The site says "team of three students" without names |
+| Certificate images (name, signatures, stamps) | Omitted | Documents are not published; only a short text description of each certificate |
+| Patronymic (shown on one certificate) | Omitted | Not needed |
 | Future plans | Public | Required content |
 | LinkedIn profile | Public | Professional contact |
 | Telegram username (@keelsayan) | Public | Elza's choice of contact; risk of spam accepted (see R-01) |

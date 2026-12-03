@@ -151,6 +151,9 @@ A small, gentle, three-language (Kazakh, Russian, English) personal website that
 
 | Date | Checkpoint / event | Feedback or finding | What changed |
 |---|---|---|---|
-| (class, before 2026-11-30) | Teacher announcement | Commit history on GitHub must show that the work was done over several days, not in one day | Work is split into dated commits: docs (2026-11-30), first version (2026-12-01), fixes and tests (2026-12-02 – 12-04), release (2026-12-04/05) |
+| (class, before 2026-11-30) | Teacher announcement | Commit history on GitHub must show that the work was done over several days, not in one day | Work is split into dated commits: docs written 2026-11-30 and committed 2026-12-01, first version (2026-12-01/02), fixes and tests (2026-12-02 – 12-04), release (2026-12-04/05) |
 | 2026-11-30 | Self-review of iteration 1 plan | No teacher checkpoint has been held yet | Plan to show requirements and the prototype to the teacher at the next class |
+| 2026-12-01 | Content update | Elza provided two certificates and her GitHub/GitLab projects | Achievements group filled (2 items), volunteering added, 6 projects added (GameLib + 5 DevOps projects); C-08/C-09 in doc 02 updated |
+| 2026-12-01 | Bolt.new free plan | Monthly token limit reached right after the first version was generated (risk RK-02 happened) | Development continues with Claude (Opus 5.5) as the coding assistant; Bolt.new remains the platform of the first version |
+| 2026-12-03 | Owner review of the first version | Elza: the design looks cheap; wants a floral, elegant style (reference pictures, new palette #850E35 / #EE6983 / #FFC4C4 / #FFF5E4); remove the phrase "stitch by stitch"; replace the fintech plan with a master's degree abroad; show GitLab as one pet project | Visual redesign (D-06 in doc 03), texts updated in kk/ru/en, projects reduced to 4 cards |
 | _to be filled_ | Checkpoint #01–#05 | | |

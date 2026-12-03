@@ -1,6 +1,6 @@
 # 03 · Software design
 
-Version 1.0 · 2026-11-30 · Owner: Elza Yanke
+Version 1.1 · 2026-12-03 (v1.0: 2026-11-30) · Owner: Elza Yanke
 Diagrams: `docs/diagrams/` (editable PlantUML `.puml` and Mermaid `.mmd` sources, PNG renders). Wireframes: `docs/wireframes/` (SVG + PNG).
 
 ## 1. Sitemap
@@ -28,7 +28,7 @@ Seven main pages and an error page. Every main page links to every other main pa
 | WF-04 | `wireframes/wf-04-list-page-desktop` | Template for Subjects / Interests / Projects / Plans: heading, intro, two-column cards |
 | WF-05 | `wireframes/wf-05-contact-mobile` | Contact links, form with an inline error, status area, privacy section |
 
-Breakpoints: mobile < 768 px (one column, menu button), tablet 768–1023 px (two columns, menu button), desktop ≥ 1024 px (full menu in the header).
+Breakpoints: mobile < 768 px (one column, menu button), tablet 768–1199 px (two columns, menu button), desktop ≥ 1200 px (full menu in the header). The menu breakpoint moved from 1024 to 1200 px on 2026-12-03 because the Kazakh menu labels did not fit at 1024 px (horizontal scroll found by the overflow test).
 
 ## 3. Architecture
 
@@ -40,10 +40,12 @@ site/                      ← this folder is uploaded to InfinityFree htdocs as
 │   projects.html, plans.html, contact.html, 404.html
 ├── .htaccess              ← HTTPS redirect, ErrorDocument 404, security headers, UTF-8
 ├── css/
+│   ├── fonts.css          ← self-hosted @font-face rules
 │   ├── tokens.css         ← colours, fonts, spacing, radius (design tokens)
 │   └── main.css           ← layout, components, motion
 ├── js/
-│   ├── main.js            ← entry point: reads data-page, starts the modules
+│   ├── main.js            ← entry point: reads data-page, starts the modules once
+│   ├── dom.js             ← fade-in helper
 │   ├── i18n.js            ← resolve / load / apply / persist language
 │   ├── nav.js             ← mobile menu, current page, ?lang on internal links
 │   ├── render.js          ← renders lists and cards from JSON (textContent only)
@@ -85,25 +87,27 @@ Each language button has its own `lang` attribute (`<button lang="kk">ҚАЗ</bu
 
 No database, no cookies, no server-side code.
 
-## 6. Visual design
+## 6. Visual design (redesigned 2026-12-03, decision D-06)
 
-**Palette** (chosen by Elza). Contrast values were calculated with the WCAG formula.
+The first version used Elza's first palette and a "knitted" look. After reviewing it, Elza found it looked cheap and gave new reference pictures (floral "story cards", wine-and-petal gradient palette). The site was redesigned to that style; the knitting motifs were removed.
+
+**Palette.** Contrast values were calculated with the WCAG formula.
 
 | Token | Value | Use |
 |---|---|---|
-| `--blush` Soft Blush | `#FFDBDA` | Section backgrounds, cards |
-| `--rose` Old Rose | `#DB7F8E` | Decoration only (sparkles, stitches, borders). Contrast on blush is only 2.20:1, so **not used for text** |
-| `--slate` Pale Slate | `#D5C5C8` | Dividers, quiet backgrounds |
-| `--steel` Cool Steel | `#9DA3A4` | Decorative lines, inactive states (not for text: 2.00:1 on blush) |
-| `--taupe` Taupe Grey | `#604D53` | Main text and headings (6.11:1 on blush, 7.36:1 on cream) |
-| `--cream` (derived) | `#FFF6F5` | Page background |
-| `--rose-ink` (derived) | `#9A4456` | Links and focus ring: a darker Old Rose that passes AA (4.92:1 on blush, 5.92:1 on cream) |
+| `--wine` | `#850E35` | Headings, buttons, links, page-hero panels, footer (9.20:1 on cream) |
+| `--rose` | `#EE6983` | Decoration only (2.78:1 on cream — never text) |
+| `--dusty` (derived) | `#B5566B` | Large decorative text only (signature, card numbers; 4.31:1, large text needs 3:1) |
+| `--petal` | `#FFC4C4` | Pills, headings on wine (6.60:1), strips |
+| `--blush` (derived) | `#FBE4E1` | Hover and message backgrounds |
+| `--cream` | `#FFF5E4` | Page background; text on wine (9.20:1) |
+| `--paper` (derived) | `#FFFBF5` | Cards |
+| `--ink` (derived) | `#4A1D2A` | Body text (12.95:1 on cream) |
+| `--muted` (derived) | `#7A4552` | Secondary text (6.94:1) |
 
-Buttons: Taupe Grey background with Soft Blush text (6.11:1).
+**Typography** (self-hosted, SIL OFL 1.1): *Cormorant Garamond* 500/600 for uppercase display headings, *Montserrat* 400/600 for text, menu and buttons, *Great Vibes* only for the decorative Latin signature "Elza" (`aria-hidden`). Cormorant Garamond and Montserrat contain all Kazakh letters (ә ғ қ ң ө ұ ү һ і — checked with fontTools); `unicode-range` splits each family so the browser loads only the needed subsets.
 
-**Typography.** Headings: *Lora* (serif, soft and warm). Text: *Nunito* (rounded and friendly). Both support Kazakh Cyrillic letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) and are licensed under the SIL Open Font License. Base size 18 px, line height 1.6.
-
-**Motifs (own drawings, no templates).** A crocheted *granny-square* pattern as a light SVG background, *dashed "stitch" borders* on cards, and the *four-point sparkle* from the palette picture next to headings. The photo sits in an arch-shaped frame. Animations are gentle (fade-in on scroll, slow sparkle twinkle) and are switched off when `prefers-reduced-motion: reduce` is set.
+**Motifs (own SVG drawings, no stock images).** `lily.svg` (silhouette on the wine panels, like the reference card), `blossom.svg` (five-petal flower: logo, favicon, section titles), `petal.svg` (floating petals). Numbered "story cards" `[01]`, `[02]` with a petal strip, technology "pills", a polaroid photo with tape strips, and a taped paper card for the form. Animations (fade-in, floating petals) are off with `prefers-reduced-motion: reduce`.
 
 ## 7. Design decisions and trade-offs
 
@@ -113,7 +117,8 @@ Buttons: Taupe Grey background with Soft Blush text (6.11:1).
 | D-02 | Texts in one JSON file per language, rendered by JavaScript | Separate static pages per language (`/kk/`, `/ru/`, `/en/`); PHP rendering on the server | One HTML structure for three languages (no triple copies); content is separate from presentation; a new item needs only JSON changes (AC-11); can be previewed in Bolt (Bolt cannot run PHP) | The site needs JavaScript; without it the visitor sees a `<noscript>` notice. Search engines see less text (not a goal of this site) |
 | D-03 | Language stored in `?lang=` + `localStorage` | Cookie; language prefix in the path | No cookies → no cookie banner; works on static hosting; a link with `?lang=ru` can be shared | URLs carry a parameter; if storage is blocked, the parameter alone keeps the language |
 | D-04 | Contact form through Formspree (free plan) | PHP `mail()`; PHPMailer with Gmail SMTP; `mailto:` link only | PHP `mail()` is restricted on InfinityFree free hosting; SMTP would need a password stored on the server; `mailto:` would publish the email address | Depends on an external service (50 submissions/month on the free plan); messages pass through a third party (stated in the privacy statement) |
-| D-05 | Self-hosted fonts (iteration 2) | Google Fonts CDN | No request to a third party, so visitors' IP addresses are not sent to Google (NFR-04); works with a strict Content Security Policy | Font files (~150 KB) are stored in the repository |
+| D-05 | Self-hosted fonts (done 2026-12-03) | Google Fonts CDN | No request to a third party, so visitors' IP addresses are not sent to Google (NFR-04); works with a strict Content Security Policy | 17 font files (≈330 KB total, only the needed subsets are downloaded) are stored in the repository |
+| D-06 | Floral redesign with a new palette (2026-12-03) | Keep the first "knitted" design from Bolt; buy a template | The owner rejected the first look; the new style follows her own reference pictures; all drawings are original SVG, so there are no licence problems; palette checked for contrast before use | More decorative assets to maintain; `--rose` and `--dusty` must never be used for normal text |
 
 ## 8. Security and dependability design
 
@@ -128,8 +133,11 @@ Buttons: Taupe Grey background with Soft Blush text (6.11:1).
 
 | Component | Used for | Licence / terms |
 |---|---|---|
-| Lora font (Cyreal) | Headings | SIL Open Font License 1.1 |
-| Nunito font (Vernon Adams et al.) | Body text | SIL Open Font License 1.1 |
+| Cormorant Garamond (Christian Thalmann) | Display headings | SIL Open Font License 1.1 |
+| Montserrat (Julieta Ulanovsky et al.) | Text, menu, buttons | SIL Open Font License 1.1 |
+| Great Vibes (Robert Leuschke) | Decorative signature | SIL Open Font License 1.1 |
+| Font files packaged by Fontsource | Self-hosted fonts | MIT (packaging) / OFL (fonts) |
+| Palette reference picture "color pallette by salmverse" and "Case stories" picture by @by_marishhh | Inspiration only (colour values, layout idea); no image or text copied | Colours are not copyrightable; no assets used |
 | Formspree | Contact form delivery | Formspree Terms of Service (free plan) |
 | Vite (if Bolt uses it for preview) | Local development server only, not deployed | MIT |
 | Own SVG drawings, CSS and JS | Whole site | MIT (code) |
