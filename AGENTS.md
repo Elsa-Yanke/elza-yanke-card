@@ -12,8 +12,8 @@ Read this file before every task. If a prompt conflicts with this file, follow t
 | Path | Purpose |
 |---|---|
 | `site/*.html` | 7 pages + `404.html`; `<body data-page="home|education|subjects|interests|projects|plans|contact|notFound">` |
-| `site/css/tokens.css`, `site/css/main.css` | Design tokens and styles |
-| `site/js/main.js`, `i18n.js`, `nav.js`, `render.js`, `contact.js` | Small ES modules (see docs/03-design.md §3–4) |
+| `site/css/fonts.css`, `tokens.css`, `main.css` | Self-hosted fonts, design tokens and styles |
+| `site/js/main.js`, `i18n.js`, `nav.js`, `render.js`, `contact.js`, `dom.js` | Small ES modules (see docs/03-design.md §3–4) |
 | `site/content/{kk,ru,en}.json` | **All visible texts** (same keys in each file) |
 | `site/content/site.json` | URLs, technology names, photo, form limits (language-neutral) |
 | `site/assets/img`, `site/assets/fonts` | Images and self-hosted fonts |
@@ -38,8 +38,9 @@ Read this file before every task. If a prompt conflicts with this file, follow t
 - Semantic HTML: `header`, `nav`, `main#main`, `section`, `article`, `footer`; one `h1` per page; skip link first in `<body>`.
 - Insert text only with `textContent` / `setAttribute`. **Never use `innerHTML`, `insertAdjacentHTML` or `eval`** with content or user input.
 - No inline `<script>` code, no `onclick=` attributes, no inline `style=` (a Content Security Policy forbids them).
-- CSS: use the variables from `tokens.css`; mobile-first; breakpoints 768 px and 1024 px; no `!important` except in the reduced-motion block.
-- Colours: text `--taupe` on `--cream`/`--blush`; links and focus `--rose-ink`; `--rose` and `--steel` are decoration only (they fail text contrast).
+- CSS: use the variables from `tokens.css`; mobile-first; breakpoints 560, 768, 900 and 1200 px (full menu from 1200 px); no `!important` except in the reduced-motion block and `.visually-hidden`.
+- Colours: text `--ink`/`--muted` on `--cream`/`--paper`; headings, links, buttons and focus `--wine`; on wine panels use `--cream`/`--petal`; `--rose` and `--dusty` are decoration / large text only.
+- Modules are initialised **once** per page load (`initNav()`, `initContact(getDict, site)`); a language switch only re-renders texts. Never attach listeners inside `renderPage()`.
 - Accessibility: visible `:focus-visible` outline, touch targets ≥ 44 px, `aria-current="page"` on the current link, `aria-expanded` on the menu button, `aria-pressed` on language buttons, `lang` attribute on each language button, `prefers-reduced-motion` respected.
 - External links: `target="_blank" rel="noopener noreferrer"` + visually hidden `ui.newTab` text.
 - Files and functions: small, named by purpose, English names, 2-space indentation, ES modules with explicit imports.

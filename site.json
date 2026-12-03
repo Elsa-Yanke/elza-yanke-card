@@ -1,11 +1,31 @@
 {
   "defaultLanguage": "en",
   "languages": [
-    { "code": "kk", "short": "ҚАЗ", "label": "Қазақша" },
-    { "code": "ru", "short": "РУС", "label": "Русский" },
-    { "code": "en", "short": "ENG", "label": "English" }
+    {
+      "code": "kk",
+      "short": "ҚАЗ",
+      "label": "Қазақша"
+    },
+    {
+      "code": "ru",
+      "short": "РУС",
+      "label": "Русский"
+    },
+    {
+      "code": "en",
+      "short": "ENG",
+      "label": "English"
+    }
   ],
-  "pages": ["home", "education", "subjects", "interests", "projects", "plans", "contact"],
+  "pages": [
+    "home",
+    "education",
+    "subjects",
+    "interests",
+    "projects",
+    "plans",
+    "contact"
+  ],
   "pageFiles": {
     "home": "index.html",
     "education": "education.html",
@@ -27,21 +47,63 @@
   },
   "projects": {
     "smart-campus": {
-      "tech": ["React", "TypeScript", "Vite", "Tailwind CSS", "Vitest"],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Vitest"
+      ],
       "links": {
         "source": "https://github.com/Elsa-Yanke/smart-campus-13",
         "demo": "https://smart-campus-room-ch-pr14.bolt.host"
       }
     },
-    "this-site": {
-      "tech": ["HTML", "CSS", "JavaScript", "Bolt.new"],
+    "gamelib": {
+      "tech": [
+        "Angular",
+        "TypeScript",
+        "Django REST Framework",
+        "SQLite",
+        "JWT"
+      ],
       "links": {
-        "source": "https://github.com/Elsa-Yanke/elza-yanke-website"
+        "source": "https://github.com/Elsa-Yanke/web-dev-project-2026"
+      }
+    },
+    "devops-lab": {
+      "tech": [
+        "Docker",
+        "systemd",
+        "GitLab CI/CD",
+        "PostgreSQL",
+        "Go"
+      ],
+      "links": {
+        "source": "https://gitlab.com/devops_fall_2026/devops_fall_2026"
+      }
+    },
+    "this-site": {
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Bolt.new",
+        "Claude"
+      ],
+      "links": {
+        "source": "https://github.com/Elsa-Yanke/elza-yanke-card"
       }
     }
   },
   "contactForm": {
     "endpoint": "https://formspree.io/f/FORM_ID_TO_BE_SET",
-    "limits": { "nameMin": 2, "nameMax": 80, "messageMin": 10, "messageMax": 2000 }
-  }
+    "limits": {
+      "nameMin": 2,
+      "nameMax": 80,
+      "messageMin": 10,
+      "messageMax": 2000
+    }
+  },
+  "signature": "Elza"
 }

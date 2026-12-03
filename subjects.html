@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="theme-color" content="#850E35">
+    <title>Elza Yanke — Subjects</title>
+    <link rel="icon" href="assets/img/blossom.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body data-page="subjects">
+    <a class="skip-link" href="#main" data-i18n="ui.skip"></a>
+    <header class="site-header">
+      <div class="site-header__row container">
+        <a class="brand" href="index.html">
+          <img class="brand__mark" src="assets/img/blossom.svg" alt="" width="36" height="36">
+          <span class="brand__name" data-i18n="ui.siteName"></span>
+        </a>
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-btn__icon" aria-hidden="true"></span>
+          <span data-i18n="ui.menu"></span>
+        </button>
+        <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:ui.navLabel">
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home"></a></li>
+            <li><a href="education.html" data-i18n="nav.education"></a></li>
+            <li><a href="subjects.html" data-i18n="nav.subjects"></a></li>
+            <li><a href="interests.html" data-i18n="nav.interests"></a></li>
+            <li><a href="projects.html" data-i18n="nav.projects"></a></li>
+            <li><a href="plans.html" data-i18n="nav.plans"></a></li>
+            <li><a href="contact.html" data-i18n="nav.contact"></a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:ui.langLabel">
+          <button type="button" class="lang-switch__btn" data-lang="kk" lang="kk" aria-pressed="false" aria-label="Қазақша">ҚАЗ</button>
+          <button type="button" class="lang-switch__btn" data-lang="ru" lang="ru" aria-pressed="false" aria-label="Русский">РУС</button>
+          <button type="button" class="lang-switch__btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">ENG</button>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <noscript>
+        <p class="noscript">Кешіріңіз, бұл сайт мәтіндерді көрсету үшін JavaScript қажет. / Извините, для отображения этого сайта нужен JavaScript. / Sorry, this website needs JavaScript to show its texts.</p>
+      </noscript>
+      <section class="page-hero">
+        <div class="page-hero__inner container">
+          <h1 class="display" data-i18n="subjects.heading"></h1>
+          <p class="lead" data-i18n="subjects.intro"></p>
+        </div>
+        <img class="page-hero__lily" src="assets/img/lily.svg" alt="">
+        <img class="petal petal--a" src="assets/img/petal.svg" alt="">
+        <img class="petal petal--b" src="assets/img/petal.svg" alt="">
+      </section>
+      <section class="section container">
+        <ul class="story-grid story-grid--two" data-list="subjects.items"></ul>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer__inner container">
+        <img class="site-footer__flower" src="assets/img/blossom.svg" alt="" width="44" height="44">
+        <p class="signature signature--footer" aria-hidden="true" data-signature></p>
+        <p data-i18n="ui.footerNote"></p>
+        <p><a href="contact.html#privacy" data-i18n="ui.footerPrivacy"></a></p>
+      </div>
+    </footer>
+  </body>
+</html>

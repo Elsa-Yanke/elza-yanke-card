@@ -1,0 +1,8 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "empty-heading": "off",
+    "text-content": "off",
+    "wcag/h30": "off"
+  }
+}

@@ -1,0 +1,35 @@
+/* Design tokens — floral palette chosen by Elza on 2026-12-03 (docs/03-design.md §6, D-06).
+   Contrast (WCAG): wine on cream 9.20:1, ink on cream 12.95:1, muted on cream 6.94:1,
+   wine on petal 6.60:1, cream on wine 9.20:1. --rose and --dusty are decoration only. */
+:root {
+  --wine: #850E35;    /* headings, buttons, links */
+  --rose: #EE6983;    /* decoration only (2.78:1 on cream) */
+  --dusty: #B5566B;   /* decoration and large text only (4.31:1) */
+  --petal: #FFC4C4;   /* soft backgrounds, pills */
+  --blush: #FBE4E1;   /* panels */
+  --cream: #FFF5E4;   /* page background */
+  --paper: #FFFBF5;   /* cards */
+  --ink: #4A1D2A;     /* body text */
+  --muted: #7A4552;   /* secondary text */
+
+  --gradient: linear-gradient(115deg, #850E35 0%, #C23B5E 28%, #EE6983 48%, #FFC4C4 74%, #FFF5E4 100%);
+  --gradient-soft: linear-gradient(160deg, #FFC4C4 0%, #FBE4E1 55%, #FFF5E4 100%);
+
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-text: 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-script: 'Great Vibes', 'Segoe Script', cursive;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  --radius: 24px;
+  --radius-sm: 14px;
+  --shadow: 0 18px 40px -22px rgba(133, 14, 53, 0.35);
+  --shadow-soft: 0 6px 18px -10px rgba(133, 14, 53, 0.25);
+  --container: 1160px;
+}
