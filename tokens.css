@@ -11,6 +11,10 @@
   --paper: #FFFBF5;   /* cards */
   --ink: #4A1D2A;     /* body text */
   --muted: #7A4552;   /* secondary text */
+  --wine-dark: #6D0B2B; /* button hover */
+  --error-bg: #FFF4F5;  /* invalid field */
+  --ok-bg: #F3F8EE;     /* success message */
+  --ok-ink: #2F5130;    /* success text (passes AA on --ok-bg) */
 
   --gradient: linear-gradient(115deg, #850E35 0%, #C23B5E 28%, #EE6983 48%, #FFC4C4 74%, #FFF5E4 100%);
   --gradient-soft: linear-gradient(160deg, #FFC4C4 0%, #FBE4E1 55%, #FFF5E4 100%);

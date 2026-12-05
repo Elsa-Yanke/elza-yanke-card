@@ -1,8 +1,7 @@
 /* Floral, elegant look (docs/03-design.md §6, decision D-06): wine + petal palette,
    Cormorant Garamond display type, Montserrat text, numbered "story cards",
    a polaroid photo with tape, and own SVG drawings (lily, blossom, petal). Mobile-first. */
-@import url('fonts.css');
-@import url('tokens.css');
+/* fonts.css and tokens.css are linked separately in <head> (no @import waterfall, R-18) */
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -33,6 +32,9 @@ a:hover { color: var(--ink); }
   outline-offset: 3px;
   border-radius: 6px;
 }
+/* On wine backgrounds the wine ring would be invisible (R-2) */
+.site-footer :focus-visible,
+.page-hero :focus-visible { outline-color: var(--cream); }
 main:focus { outline: none; }
 
 .container {
@@ -167,7 +169,7 @@ main:focus { outline: none; }
 }
 .lang-switch__btn {
   min-width: 48px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 10px;
   border: 0;
   border-radius: 999px;
@@ -243,7 +245,7 @@ main:focus { outline: none; }
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
-.btn:hover { color: var(--cream); background: #6d0b2b; transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn:hover { color: var(--cream); background: var(--wine-dark); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
 .btn--ghost { background: transparent; color: var(--wine); }
 .btn--ghost:hover { background: var(--petal); color: var(--wine); }
 .btn--small { min-height: 44px; padding: 0 20px; font-size: 0.74rem; }
@@ -355,6 +357,8 @@ main:focus { outline: none; }
 .page-hero .petal--b { width: 28px; bottom: 16%; right: 40%; transform: rotate(35deg); opacity: 0.8; }
 .page-hero--center .page-hero__inner { padding-right: var(--space-3); text-align: center; }
 .page-hero--center .lead { margin: 0 auto var(--space-3); }
+.page-hero .btn { background: var(--cream); border-color: var(--cream); color: var(--wine); }
+.page-hero .btn:hover { background: var(--petal); color: var(--wine); }
 .big-404 {
   margin: 0;
   font-family: var(--font-display);
@@ -483,7 +487,7 @@ main:focus { outline: none; }
   width: 100%;
   min-height: 48px;
   padding: 12px 16px;
-  border: 1.5px solid #E7C3C7;
+  border: 1.5px solid var(--dusty); /* 4.4:1 on white: visible field boundary (R-5) */
   border-radius: var(--radius-sm);
   background: #fff;
   color: var(--ink);
@@ -491,7 +495,7 @@ main:focus { outline: none; }
 }
 .form textarea { resize: vertical; min-height: 150px; }
 .form input:focus-visible, .form textarea:focus-visible { border-color: var(--wine); outline-offset: 1px; }
-.form [aria-invalid='true'] { border-color: var(--wine); background: #FFF4F5; }
+.form [aria-invalid='true'] { border-color: var(--wine); background: var(--error-bg); }
 .form__error { margin: 6px 0 0; color: var(--wine); font-size: 0.85rem; font-weight: 600; }
 .form__error:empty { display: none; }
 .form__summary {
@@ -504,8 +508,8 @@ main:focus { outline: none; }
 }
 .form__status { margin: var(--space-2) 0 0; font-weight: 600; color: var(--wine); }
 .form__status:empty { display: none; }
-.form__status[role='status'] { padding: 12px 16px; border-radius: 12px; background: #F3F8EE; color: #2F5130; }
-.form__status[role='alert'] { padding: 12px 16px; border-radius: 12px; background: var(--blush); }
+.form__status--ok { padding: 12px 16px; border-radius: 12px; background: var(--ok-bg); color: var(--ok-ink); }
+.form__status--error { padding: 12px 16px; border-radius: 12px; background: var(--blush); }
 .form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Footer ---------- */
@@ -588,14 +592,14 @@ main:focus { outline: none; }
   .site-nav { display: block; order: 0; width: auto; }
   .site-nav ul { display: flex; gap: 2px; padding: 0; }
   .site-nav a { min-height: 44px; padding: 0 9px; font-size: 0.68rem; letter-spacing: 0.1em; white-space: nowrap; }
-  .site-nav a[aria-current='page'] { background: transparent; box-shadow: inset 0 -2px 0 var(--rose); border-radius: 0; }
+  .site-nav a[aria-current='page'] { background: transparent; color: var(--wine); box-shadow: inset 0 -3px 0 var(--wine); border-radius: 0; }
   .site-header__row { flex-wrap: nowrap; gap: var(--space-2); }
   .brand { margin-right: var(--space-1); }
   .brand__name { font-size: 1.3rem; white-space: nowrap; }
   .site-nav { margin-right: auto; }
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 1200px) {
   [data-home-cards] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   [data-home-cards] .story-card { flex-direction: column; }
   [data-home-cards] .story-card__strip { order: -1; flex: none; height: 110px; min-height: 0; }

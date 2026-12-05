@@ -1,5 +1,4 @@
 {
-  "defaultLanguage": "en",
   "languages": [
     {
       "code": "kk",
@@ -16,15 +15,6 @@
       "short": "ENG",
       "label": "English"
     }
-  ],
-  "pages": [
-    "home",
-    "education",
-    "subjects",
-    "interests",
-    "projects",
-    "plans",
-    "contact"
   ],
   "pageFiles": {
     "home": "index.html",
@@ -97,7 +87,7 @@
     }
   },
   "contactForm": {
-    "endpoint": "https://formspree.io/f/FORM_ID_TO_BE_SET",
+    "endpoint": "https://formspree.io/f/mnpvaelz",
     "limits": {
       "nameMin": 2,
       "nameMax": 80,

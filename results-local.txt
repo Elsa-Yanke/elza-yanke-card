@@ -1,0 +1,41 @@
+http://localhost:8765 (local) 2026-12-05 10:59:29 Chrome 153.0.8010.12
+T01 AC-01   PASS | Language switch keeps the page and changes texts, title, menu and <html lang>
+      lang=kk; title="Эльза Янке — Пәндер"; h1="Аяқталған пәндер"; url=/subjects.html?lang=kk
+T02 AC-02   PASS | Chosen language is kept on another page and after reload
+      projects.html without ?lang -> lang=ru; after reload -> ru; menu link href=/plans.html?lang=ru
+T03 AC-03   PASS | Menu -> Education shows KBTU, SITE, program, year, previous school
+      all 5 items shown
+T04 AC-04   PASS | Every subject has a title and description; no grades
+      kk: 5 cards; ru: 5 cards; en: 5 cards; no grade patterns
+T05 AC-05   PASS | External links: https, new tab, rel="noopener noreferrer", hidden "(opens in a new tab)"
+      21 links checked on projects/contact x 3 languages
+T06 AC-06   PASS | Invalid form: localized error under each field, aria-invalid, focus on first error, nothing sent
+      errors (kk)=['Атыңызды енгізіңіз.', 'Дұрыс email мекенжайын енгізіңіз, мысалы: name@example.com.', 'Хабарлама 10-нан 2000 таңбаға дейін болуы керек.']; aria-invalid=['name', 'email', 'message']; focus=name; POST requests=0
+T07 AC-07   PASS | Valid form: one request; success message, or failure message with alternatives (mocked Formspree)
+      HTTP 200: "Спасибо! Сообщение отправлено. Я отвечу ..." POSTs=1; HTTP 500: "К сожалению, сообщение не отправилось. П..." POSTs=1
+T08 AC-08   PASS | Footer "Privacy" link on every page opens the privacy section in view
+      7 pages: privacy section top inside the viewport
+T09 AC-09   PASS | 360 px: no horizontal scroll (8 pages x 3 languages), menu opens by tap, targets >= 44 px
+      horizontal scroll: none; small targets: none; menu opened: True
+T10 AC-10   PASS | Keyboard: skip link first, Enter moves to main, menu (Enter) and language (Space) work, visible focus, alt translated
+      first Tab: skip-link; after Enter focus=#main; menu expanded=true; Space on ҚАЗ -> lang=kk; focus ring=solid 3px; alt(kk)="Ақ тоқыма кардиган киіп, ақ гү..."
+T11 AC-11   PASS | A new achievement added only to the JSON appears without HTML/CSS changes
+      item rendered: True
+T12 AC-12   PASS | Translation and content checker (tools/check-i18n.mjs)
+      OK: kk, ru, en have the same 142 text keys; 134 HTML key uses found; project ids and URLs OK
+T13 AC-13   PASS | 404 page content and link home (local; server rule checked on the deployed site)
+      h1="Страница не найдена"; link=/index.html?lang=ru
+T14 AC-14   SKIP | HTTP -> HTTPS redirect, no mixed content
+      deployed-site test only
+T15 AC-15   PASS | Texts fail to load -> message + "Try again"; retry recovers
+      message shown=True (lang=kk): "Кешіріңіз, мәтіндерді жүктеу мүмкін болм..."; after retry h1="Білім", message hidden=True
+T16 NFR-03  PASS | axe-core WCAG 2.2 AA + best practice: 8 pages x 3 languages x 2 widths
+      48 page runs, 0 violations
+T17 T5      PASS | UTF-8 and Kazakh letters rendered with the self-hosted fonts
+      charset=UTF-8; Kazakh letters on page: әғқңөұүі; font faces loaded for Kazakh text: [2, 2]
+T18 NFR-06  PASS | Home page weight < 1 MB, photo <= 150 KB
+      24 requests, 294 KB transferred (uncompressed); photo 72 KB WebP
+T19 NFR-03  PASS | prefers-reduced-motion: no floating petals, content visible at once
+      animation=none; card opacity=1
+
+19 passed or skipped, 0 failed

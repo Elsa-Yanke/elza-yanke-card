@@ -19,12 +19,15 @@ Read this file before every task. If a prompt conflicts with this file, follow t
 | `site/assets/img`, `site/assets/fonts` | Images and self-hosted fonts |
 | `site/.htaccess` | HTTPS redirect, 404, security headers |
 | `docs/` | Requirements (FR/NFR/US/AC), privacy review, design, diagrams, wireframes — **read-only for agents** |
-| `tools/check-i18n.mjs` | Checks that the three language files have the same keys |
+| `tools/check-i18n.mjs` | Content checker (keys, HTML keys, project ids, https) |
+| `tests/e2e_test.py` | End-to-end tests T01–T19 mapped to AC-01…AC-15 and NFRs |
 
 ## 3. Commands
 - Install: `npm install` (only the dev server `vite` is installed)
 - Preview: `npm run dev` (serves `site/` on a local port; Vite is a dev server only)
-- Translation check: `npm run check:i18n` → must print `OK`
+- Content check: `npm run check:i18n` → must print `OK` (same keys in kk/ru/en, HTML keys exist, project ids, https URLs)
+- Static checks: `npm test` (content check + html-validate)
+- End-to-end tests: serve `site/` (`python3 -m http.server 8765` inside site/) and run `npm run test:e2e` (Playwright, 19 tests, writes `tests/results-local.json`); for the live site: `python3 tests/e2e_test.py https://elza-yanke.free.nf --deployed`
 - There is no build step. Do not add one.
 
 ## 4. Content rules (very important)

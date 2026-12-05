@@ -1,0 +1,141 @@
+{
+  "base": "http://localhost:8765",
+  "mode": "local",
+  "started": "2026-12-05 10:59:29",
+  "browser": "Chrome 153.0.8010.12",
+  "results": [
+    {
+      "id": "T01",
+      "ac": "AC-01",
+      "name": "Language switch keeps the page and changes texts, title, menu and <html lang>",
+      "result": "PASS",
+      "evidence": "lang=kk; title=\"Эльза Янке — Пәндер\"; h1=\"Аяқталған пәндер\"; url=/subjects.html?lang=kk"
+    },
+    {
+      "id": "T02",
+      "ac": "AC-02",
+      "name": "Chosen language is kept on another page and after reload",
+      "result": "PASS",
+      "evidence": "projects.html without ?lang -> lang=ru; after reload -> ru; menu link href=/plans.html?lang=ru"
+    },
+    {
+      "id": "T03",
+      "ac": "AC-03",
+      "name": "Menu -> Education shows KBTU, SITE, program, year, previous school",
+      "result": "PASS",
+      "evidence": "all 5 items shown"
+    },
+    {
+      "id": "T04",
+      "ac": "AC-04",
+      "name": "Every subject has a title and description; no grades",
+      "result": "PASS",
+      "evidence": "kk: 5 cards; ru: 5 cards; en: 5 cards; no grade patterns"
+    },
+    {
+      "id": "T05",
+      "ac": "AC-05",
+      "name": "External links: https, new tab, rel=\"noopener noreferrer\", hidden \"(opens in a new tab)\"",
+      "result": "PASS",
+      "evidence": "21 links checked on projects/contact x 3 languages"
+    },
+    {
+      "id": "T06",
+      "ac": "AC-06",
+      "name": "Invalid form: localized error under each field, aria-invalid, focus on first error, nothing sent",
+      "result": "PASS",
+      "evidence": "errors (kk)=['Атыңызды енгізіңіз.', 'Дұрыс email мекенжайын енгізіңіз, мысалы: name@example.com.', 'Хабарлама 10-нан 2000 таңбаға дейін болуы керек.']; aria-invalid=['name', 'email', 'message']; focus=name; POST requests=0"
+    },
+    {
+      "id": "T07",
+      "ac": "AC-07",
+      "name": "Valid form: one request; success message, or failure message with alternatives (mocked Formspree)",
+      "result": "PASS",
+      "evidence": "HTTP 200: \"Спасибо! Сообщение отправлено. Я отвечу ...\" POSTs=1; HTTP 500: \"К сожалению, сообщение не отправилось. П...\" POSTs=1"
+    },
+    {
+      "id": "T08",
+      "ac": "AC-08",
+      "name": "Footer \"Privacy\" link on every page opens the privacy section in view",
+      "result": "PASS",
+      "evidence": "7 pages: privacy section top inside the viewport"
+    },
+    {
+      "id": "T09",
+      "ac": "AC-09",
+      "name": "360 px: no horizontal scroll (8 pages x 3 languages), menu opens by tap, targets >= 44 px",
+      "result": "PASS",
+      "evidence": "horizontal scroll: none; small targets: none; menu opened: True"
+    },
+    {
+      "id": "T10",
+      "ac": "AC-10",
+      "name": "Keyboard: skip link first, Enter moves to main, menu (Enter) and language (Space) work, visible focus, alt translated",
+      "result": "PASS",
+      "evidence": "first Tab: skip-link; after Enter focus=#main; menu expanded=true; Space on ҚАЗ -> lang=kk; focus ring=solid 3px; alt(kk)=\"Ақ тоқыма кардиган киіп, ақ гү...\""
+    },
+    {
+      "id": "T11",
+      "ac": "AC-11",
+      "name": "A new achievement added only to the JSON appears without HTML/CSS changes",
+      "result": "PASS",
+      "evidence": "item rendered: True"
+    },
+    {
+      "id": "T12",
+      "ac": "AC-12",
+      "name": "Translation and content checker (tools/check-i18n.mjs)",
+      "result": "PASS",
+      "evidence": "OK: kk, ru, en have the same 142 text keys; 134 HTML key uses found; project ids and URLs OK"
+    },
+    {
+      "id": "T13",
+      "ac": "AC-13",
+      "name": "404 page content and link home (local; server rule checked on the deployed site)",
+      "result": "PASS",
+      "evidence": "h1=\"Страница не найдена\"; link=/index.html?lang=ru"
+    },
+    {
+      "id": "T14",
+      "ac": "AC-14",
+      "name": "HTTP -> HTTPS redirect, no mixed content",
+      "result": "SKIP",
+      "evidence": "deployed-site test only"
+    },
+    {
+      "id": "T15",
+      "ac": "AC-15",
+      "name": "Texts fail to load -> message + \"Try again\"; retry recovers",
+      "result": "PASS",
+      "evidence": "message shown=True (lang=kk): \"Кешіріңіз, мәтіндерді жүктеу мүмкін болм...\"; after retry h1=\"Білім\", message hidden=True"
+    },
+    {
+      "id": "T16",
+      "ac": "NFR-03",
+      "name": "axe-core WCAG 2.2 AA + best practice: 8 pages x 3 languages x 2 widths",
+      "result": "PASS",
+      "evidence": "48 page runs, 0 violations"
+    },
+    {
+      "id": "T17",
+      "ac": "T5",
+      "name": "UTF-8 and Kazakh letters rendered with the self-hosted fonts",
+      "result": "PASS",
+      "evidence": "charset=UTF-8; Kazakh letters on page: әғқңөұүі; font faces loaded for Kazakh text: [2, 2]"
+    },
+    {
+      "id": "T18",
+      "ac": "NFR-06",
+      "name": "Home page weight < 1 MB, photo <= 150 KB",
+      "result": "PASS",
+      "evidence": "24 requests, 294 KB transferred (uncompressed); photo 72 KB WebP"
+    },
+    {
+      "id": "T19",
+      "ac": "NFR-03",
+      "name": "prefers-reduced-motion: no floating petals, content visible at once",
+      "result": "PASS",
+      "evidence": "animation=none; card opacity=1"
+    }
+  ]
+}

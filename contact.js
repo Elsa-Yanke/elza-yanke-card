@@ -21,7 +21,8 @@ export function initContact(getDict, site) {
     message: form.querySelector('#message-error')
   };
   const summary = form.querySelector('[data-form-summary]');
-  const status = form.querySelector('[data-form-status]');
+  const statusOk = form.querySelector('[data-form-status]');
+  const statusError = form.querySelector('[data-form-alert]');
   const submit = form.querySelector('button[type="submit"]');
   const honeypot = form.querySelector('[data-honeypot]');
   const submitLabel = submit?.querySelector('[data-submit-label]');
@@ -77,38 +78,38 @@ export function initContact(getDict, site) {
     return problems;
   }
 
+  // Two permanent live regions: role=status for success, role=alert for failure (R-7)
   function showStatus(kind, message) {
-    status.textContent = message;
-    status.setAttribute('role', kind);
+    statusOk.textContent = kind === 'status' ? message : '';
+    statusError.textContent = kind === 'alert' ? message : '';
   }
+  const clearStatus = () => showStatus('status', '');
 
   for (const [field, input] of Object.entries(fields)) {
     input.addEventListener('input', () => {
-      if (input.getAttribute('aria-invalid') === 'true') validate();
+      if (input.getAttribute('aria-invalid') === 'true' && validate().length === 0) summary.hidden = true;
     });
   }
 
   // After a language switch: show visible field errors in the new language
   form.addEventListener('languagechange', () => {
     if (form.querySelector('[aria-invalid="true"]')) validate();
-    if (status.textContent) showStatus('status', '');
+    clearStatus();
   });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (status.textContent) showStatus('status', '');
+    clearStatus();
     const problems = validate();
     if (problems.length > 0) {
-      summary.hidden = false;
-      summary.setAttribute('role', 'alert');
-      summary.focus();
+      summary.hidden = false; // role=alert in the HTML announces it
       fields[problems[0]].focus();
       return;
     }
     summary.hidden = true;
 
     if (honeypot && honeypot.value !== '') return; // bot trap: silently stop
-    if (site.contactForm.endpoint.includes('FORM_ID_TO_BE_SET')) {
+    if (!/^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(site.contactForm.endpoint)) {
       showStatus('alert', texts().failure);
       return;
     }
@@ -122,22 +123,22 @@ export function initContact(getDict, site) {
       message: fields.message.value.trim()
     };
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 10000);
       const response = await fetch(site.contactForm.endpoint, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
         signal: controller.signal
       });
-      clearTimeout(timer);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       showStatus('status', texts().success);
       form.reset();
     } catch {
       showStatus('alert', texts().failure);
     } finally {
+      clearTimeout(timer); // also when fetch fails (R-16)
       submit.disabled = false;
       submitLabel.textContent = texts().submit;
     }

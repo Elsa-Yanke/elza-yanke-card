@@ -33,9 +33,10 @@ export function initNav() {
 
   // Mark the current page in the menu
   const page = document.body.dataset.page;
-  const file = { home: 'index.html', notFound: '' }[page] || `${page}.html`;
+  if (page === 'notFound') return; // the 404 page is not in the menu
+  const file = page === 'home' ? 'index.html' : `${page}.html`;
   for (const link of document.querySelectorAll('.site-nav a')) {
     const href = link.getAttribute('href') || '';
-    if (file && href.startsWith(file)) link.setAttribute('aria-current', 'page');
+    if (href.startsWith(file)) link.setAttribute('aria-current', 'page');
   }
 }

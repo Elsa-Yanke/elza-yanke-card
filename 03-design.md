@@ -1,6 +1,6 @@
 # 03 · Software design
 
-Version 1.1 · 2026-12-03 (v1.0: 2026-11-30) · Owner: Elza Yanke
+Version 1.2 · 2026-12-05 (v1.0: 2026-11-30, v1.1: 2026-12-03) · Owner: Elza Yanke
 Diagrams: `docs/diagrams/` (editable PlantUML `.puml` and Mermaid `.mmd` sources, PNG renders). Wireframes: `docs/wireframes/` (SVG + PNG).
 
 ## 1. Sitemap
@@ -122,11 +122,13 @@ The first version used Elza's first palette and a "knitted" look. After reviewin
 
 ## 8. Security and dependability design
 
-- `.htaccess`: redirect HTTP → HTTPS; `ErrorDocument 404 /404.html`; `AddDefaultCharset UTF-8`; headers `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Frame-Options: DENY`, and a Content Security Policy: `default-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'none'`.
+- `.htaccess`: redirect HTTP → HTTPS; `ErrorDocument 404 /404.html`; `AddDefaultCharset UTF-8`; headers `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Frame-Options: DENY`, and a Content Security Policy: `default-src 'self'; img-src 'self'; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'; frame-ancestors 'none'`.
 - No inline scripts or `on…=` attributes (so the CSP can forbid them); user input and JSON texts are inserted only with `textContent`.
 - External links: `target="_blank" rel="noopener noreferrer"` plus a visually hidden "(opens in a new tab)".
 - Form: `maxlength` on inputs, validation in `contact.js`, honeypot field, 10 s timeout, error message with alternatives.
 - No secrets in the repository: the Formspree form ID is public by design; hosting and account passwords are never committed.
+- `Options -Indexes` (no directory listings), `mod_expires` caching for fonts and images; the 404 page uses `<base href="/">` so it also works for nested missing addresses (review findings R-4, R-11).
+- HSTS is deliberately **not** set: the site runs on a shared free subdomain behind InfinityFree's SSL proxy (R-11).
 - Backups: GitHub repository, Bolt project versions, tagged release ZIP.
 
 ## 9. Reuse and licences

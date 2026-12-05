@@ -62,8 +62,8 @@ function translateAttrValue(dict, key) {
 function applyTexts(dict) {
   const page = document.body.dataset.page;
   const meta = dict.meta && dict.meta[page];
+  document.documentElement.lang = dict.lang; // even if a meta entry is missing (R-13)
   if (meta) {
-    document.documentElement.lang = dict.lang;
     document.title = meta.title;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.setAttribute('content', meta.description);
@@ -115,7 +115,12 @@ function persistLanguage(lang) {
   }
 }
 
+// The box is created once; the retry handler is replaced on every call,
+// so "Try again" always retries the latest failed action (R-3).
+let retryHandler = () => {};
+
 export function showLoadError(lang, onRetry) {
+  retryHandler = onRetry;
   let box = document.querySelector('.load-error');
   if (!box) {
     box = document.createElement('div');
@@ -126,11 +131,12 @@ export function showLoadError(lang, onRetry) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'btn load-error__retry';
-    button.addEventListener('click', onRetry);
+    button.addEventListener('click', () => retryHandler());
     box.append(text, button);
     document.querySelector('main')?.prepend(box);
   }
   const texts = LOAD_ERROR_TEXTS[lang] || LOAD_ERROR_TEXTS.en;
+  box.lang = lang in LOAD_ERROR_TEXTS ? lang : 'en'; // correct pronunciation (R-14)
   box.querySelector('.load-error__text').textContent = texts.message;
   box.querySelector('.load-error__retry').textContent = texts.retry;
   box.hidden = false;
@@ -142,14 +148,15 @@ export function hideLoadError() {
 }
 
 // Loads and applies `lang`; returns the dictionary so callers can re-render.
-export async function applyLanguage(lang) {
+// isCurrent() lets the caller drop a result that arrived after a newer click (R-10).
+export async function applyLanguage(lang, isCurrent = () => true) {
   const dict = await loadDictionary(lang);
+  if (!isCurrent()) return null;
   applyTexts(dict);
   markActiveLanguage(lang);
   persistLanguage(lang);
   const url = new URL(window.location.href);
   url.searchParams.set('lang', lang);
   window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-  updateInternalLinks(lang);
   return dict;
 }

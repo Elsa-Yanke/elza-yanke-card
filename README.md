@@ -15,6 +15,7 @@ A gentle personal website in **Kazakh, Russian and English**, built with a docum
 | 2026-11-30 | Requirements baseline, content in 3 languages, privacy review, design and UML |
 | 2026-12-01 | First version generated with Bolt.new (commit `d804147`); Bolt monthly token limit reached |
 | 2026-12-03 | Repository cleaned up; 4 defects fixed; floral redesign with self-hosted fonts; content update |
+| 2026-12-05 | Agentic code review (20 findings, see docs/04-agentic-review.md) and fixes; end-to-end test suite; Formspree form connected; release v1.0 |
 
 ## Repository structure
 
@@ -32,8 +33,11 @@ AGENTS.md        rules for AI coding assistants
 ```bash
 npm install          # installs the local dev server (Vite) only
 npm run dev          # preview the site from ./site
-npm run check:i18n   # checks that kk/ru/en have the same keys (prints OK)
-npx html-validate site/*.html   # HTML check (rules for JS-filled text are off, see .htmlvalidate.json)
+npm run check:i18n   # content checker: same keys in kk/ru/en, HTML keys exist, project ids, https URLs
+npm test             # content checker + html-validate (rules for JS-filled text are off, see .htmlvalidate.json)
+# end-to-end tests (needs Python 3, `pip install playwright`, Chrome):
+(cd site && python3 -m http.server 8765) &   # then:
+npm run test:e2e     # 19 tests mapped to AC-01..AC-15; results in tests/results-local.json
 ```
 
 ## Deployment
@@ -45,6 +49,7 @@ Upload the **contents** of `site/` (including `.htaccess`) into `htdocs/` with t
 1. [Requirements baseline and Agile plan](docs/01-requirements.md)
 2. [Content, privacy and ethical review](docs/02-content-privacy.md)
 3. [Software design and UML](docs/03-design.md)
+4. [Agentic code review log](docs/04-agentic-review.md)
 
 ## Licences
 

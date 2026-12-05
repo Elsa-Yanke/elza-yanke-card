@@ -1,10 +1,10 @@
 # 02 · Content, privacy and ethical review
 
-Version 1.2 · 2026-12-03 (v1.0: 2026-11-30, v1.1: 2026-12-01) · Owner: Elza Yanke
+Version 1.3 · 2026-12-05 (v1.0: 2026-11-30, v1.1: 2026-12-01, v1.2: 2026-12-03) · Owner: Elza Yanke
 
 ## 1. Content inventory
 
-All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, same keys). Language-neutral data (URLs, technology names, photo path, form limits) is in `site/content/site.json`. `tools/check-i18n.mjs` checks that the three files have the same keys (result on 2026-12-03: **OK, 143 text keys each**).
+All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, same keys). Language-neutral data (URLs, technology names, photo path, form limits) is in `site/content/site.json`. `tools/check-i18n.mjs` checks that the three files have the same keys (result on 2026-12-05: **OK, 142 text keys each**, and all 134 keys used in the HTML exist).
 
 | ID | Item | Page | EN | RU | KK | Source | Owner |
 |---|---|---|---|---|---|---|---|
@@ -25,10 +25,10 @@ All texts are stored in `site/content/{kk,ru,en}.json` (one file per language, s
 | C-13 | Contact form labels, validation, success/error messages | Contact | ✔ | ✔ | ✔ (review) | Written for this project | Elza Yanke |
 | C-14 | Privacy statement | Contact | ✔ | ✔ | ✔ (review) | Written for this project | Elza Yanke |
 | C-15 | Navigation, buttons, page titles and descriptions, 404 texts | all | ✔ | ✔ | ✔ (review) | Written for this project | Elza Yanke |
-| C-16 | Colour palette (Soft Blush, Old Rose, Pale Slate, Cool Steel, Taupe Grey) | all | — | — | — | Palette picture chosen by Elza; only the colour values are used (colours are not copyrightable) | — |
-| C-17 | Decorative SVG: granny-square pattern, four-point sparkle, "stitch" borders | all | — | — | — | Drawn for this project in code | Elza Yanke |
-| C-18 | Fonts: Lora (headings), Nunito (text) | all | — | — | — | Google Fonts / Fontsource | SIL Open Font License 1.1 |
-| C-19 | Formspree form endpoint | Contact | — | — | — | External service (free plan) | Formspree terms of service |
+| C-16 | Colour palette (wine #850E35, rose #EE6983, petal #FFC4C4, cream #FFF5E4; since 2026-12-03) | all | — | — | — | Reference pictures chosen by Elza ("color pallette by salmverse", "Case stories" by @by_marishhh); only colour values and the general idea are used, no image or text is copied (colours are not copyrightable) | — |
+| C-17 | Decorative SVG: lily silhouette, five-petal blossom (logo, favicon), petal | all | — | — | — | Drawn for this project in code (`site/assets/img/*.svg`) | Elza Yanke |
+| C-18 | Fonts: Cormorant Garamond, Montserrat, Great Vibes (self-hosted woff2) | all | — | — | — | Fontsource packages | SIL Open Font License 1.1 |
+| C-19 | Formspree form endpoint `https://formspree.io/f/mnpvaelz` (public by design) | Contact | — | — | — | External service (free plan) | Formspree terms of service |
 
 "(review)" = written in Kazakh by AI from the English/Russian text; must be reviewed by a fluent Kazakh speaker before release (NFR-09, risk RK-03). No icons, stock photos, certificates or images of other people are used.
 
